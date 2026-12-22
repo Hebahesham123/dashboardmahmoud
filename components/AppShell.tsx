@@ -27,6 +27,7 @@ const NAV: NavItem[] = [
   { href: "/stock", label: "Stock", icon: "📦" },
   { href: "/performance-meta", label: "Performance Meta", icon: "📣" },
   { href: "/abandoned", label: "Abandoned Carts", icon: "🛒" },
+  { href: "/payment-requests", label: "Payment Requests", icon: "💳" },
   { href: "/whatsapp-campaigns", label: "WhatsApp Campaigns", icon: "💬" },
   { href: "/order", label: "Create Order", icon: "🧾" },
   { href: "/compare", label: "Compare", icon: "⚖️" },
@@ -37,6 +38,7 @@ const NAV: NavItem[] = [
 // Restricted nav for the call-center login (only these tabs).
 const CC_NAV: NavItem[] = [
   { href: "/abandoned", label: "Abandoned Carts", icon: "🛒" },
+  { href: "/payment-requests", label: "Payment Requests", icon: "💳" },
   { href: "/order", label: "Create Order", icon: "🧾" },
   ...INQUIRIES_ITEM,
 ];
@@ -54,10 +56,11 @@ const OWN_FILTER: Record<string, string> = {
   "/insights": "Insights",
   "/stock": "Stock",
   "/whatsapp-campaigns": "WhatsApp Campaigns",
+  "/payment-requests": "Payment Requests",
 };
 
 // Routes a call-center user may open (anything else → /abandoned).
-const CC_ALLOWED = ["/abandoned", "/order"];
+const CC_ALLOWED = ["/abandoned", "/order", "/payment-requests"];
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
